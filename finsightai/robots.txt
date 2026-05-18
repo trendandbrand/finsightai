@@ -1,0 +1,19 @@
+# FinsightAI — robots.txt
+# https://finsightai.online
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /assets/app.js
+
+# Google AdSense crawler
+User-agent: Mediapartners-Google
+Allow: /
+
+# Bing
+User-agent: bingbot
+Allow: /
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://finsightai.online/sitemap.xml

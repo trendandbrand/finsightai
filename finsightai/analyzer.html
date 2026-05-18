@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Stock Analyzer — Run Free Quantitative Analysis | FinsightAI</title>
+<meta name="description" content="Run free AI-powered analysis on any stock, cryptocurrency or forex pair. Get a buy/sell verdict, confidence score, support &amp; resistance levels and module-by-module breakdown in seconds.">
+<meta name="keywords" content="AI stock analyzer, free stock analysis, PSX analyzer, crypto analyzer, KSE-100 analysis, buy sell signal, technical analysis tool, fundamental analysis tool, quantitative analysis, AI trading">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://finsightai.online/analyzer.html">
+
+<meta property="og:title" content="AI Stock Analyzer — FinsightAI">
+<meta property="og:description" content="Free AI analysis for any stock, crypto or forex pair.">
+<meta property="og:url" content="https://finsightai.online/analyzer.html">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"FinsightAI Analyzer",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Web",
+  "url":"https://finsightai.online/analyzer.html",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Geist:wght@300..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body data-page="analyzer">
+
+<div id="nav-mount"></div>
+
+<section class="hero" style="padding:48px 0 28px">
+  <div class="container">
+    <span class="eyebrow">AI Analyzer</span>
+    <h1 class="h-display" style="font-size:clamp(40px,6vw,64px)">
+      Pick a ticker. <em>Get a verdict.</em>
+    </h1>
+    <p class="lead mt-12">
+      Live OHLCV data → ten quantitative modules → one composite verdict with full transparency.
+    </p>
+  </div>
+</section>
+
+<section style="padding:0 0 48px">
+  <div class="container">
+
+    <!-- INPUT PANEL -->
+    <div class="card span-12" style="grid-column:auto;border-radius:var(--radius-lg)">
+      <div class="tabs" id="marketTabs"></div>
+
+      <div class="form-row">
+        <div class="field">
+          <label class="field-lbl" for="symInput">Ticker symbol</label>
+          <input id="symInput" class="input mono" placeholder="e.g. OGDC, AAPL, BTC-USD" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field-lbl" for="horizonSel">Horizon</label>
+          <select id="horizonSel" class="select">
+            <option value="short">Short (1–4 weeks)</option>
+            <option value="medium" selected>Medium (1–6 months)</option>
+            <option value="long">Long (6–24 months)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-lbl" for="benchmarkSel">Benchmark</label>
+          <select id="benchmarkSel" class="select"></select>
+        </div>
+        <div class="field" style="justify-content:end">
+          <button id="runBtn" class="go-btn">
+            <span class="spinner"></span>
+            <span class="go-arrow">▸</span>
+            Run analysis
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="field-lbl" style="margin-bottom:8px">Quick pick · click a ticker to load it</div>
+        <div class="chips" id="chipBox"></div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" style="margin-top:32px">
+      <div class="empty-state">
+        <div class="empty-icon">↻</div>
+        <h3 style="margin-bottom:8px">Awaiting your ticker</h3>
+        <p>Choose a market above, pick a symbol, then run analysis.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AdSense -->
+<div class="container"><div class="ad-slot responsive">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>try{(adsbygoogle = window.adsbygoogle || []).push({});}catch(e){}</script>
+</div></div>
+
+<!-- ============ EDITORIAL EXPLAINER ============ -->
+<section>
+  <div class="container-prose prose">
+    <span class="eyebrow">Methodology</span>
+    <h2>How a FinsightAI analysis is generated.</h2>
+    <p>
+      When you submit a ticker, our backend resolves it to the appropriate exchange,
+      pulls roughly two years of daily OHLCV (open, high, low, close, volume) bars
+      and the benchmark series you selected, and runs ten parallel modules.
+    </p>
+    <h3>The ten modules</h3>
+    <ul>
+      <li><strong>Price &amp; Trend</strong> — moving averages, trend strength, distance-to-mean.</li>
+      <li><strong>Momentum</strong> — RSI, MACD, rate-of-change across multiple windows.</li>
+      <li><strong>Volatility</strong> — historical, realized, ATR; whether it&apos;s contracting or expanding.</li>
+      <li><strong>Volume</strong> — turnover trend, on-balance flow, accumulation/distribution.</li>
+      <li><strong>Fundamentals</strong> — earnings, growth, balance-sheet health where available.</li>
+      <li><strong>Valuation</strong> — multiples vs. sector and history.</li>
+      <li><strong>Risk</strong> — drawdown profile, beta to benchmark, downside deviation.</li>
+      <li><strong>Liquidity</strong> — average daily volume, bid–ask depth proxy.</li>
+      <li><strong>Flows</strong> — relative strength vs. the benchmark series.</li>
+      <li><strong>Sentiment</strong> — proxies derived from price/volume divergences.</li>
+    </ul>
+    <p>
+      Each module produces a numeric score on a 0–100 scale and a small set of flags
+      (bullish / bearish). The composite verdict is the weighted aggregation of these,
+      adjusted for the time horizon you selected.
+    </p>
+    <h3>What we don&apos;t do</h3>
+    <p>
+      We don&apos;t fabricate price targets. We don&apos;t pretend a single model can outperform
+      every market in every regime. We don&apos;t hide our work — every verdict ships with the
+      factors that produced it. <a href="about.html">Read more about our approach</a>.
+    </p>
+    <h3>Reading the result</h3>
+    <p>
+      A verdict has three components: a label (Buy / Hold / Sell, plus modifiers like
+      Strong / Watch), a composite score (0–100, higher is more bullish), and a confidence
+      percentage. Use them together: a 78-score Buy at 85% confidence is meaningfully different
+      from a 52-score Hold at 40% confidence — and the engine will tell you why.
+    </p>
+    <div class="disclaimer-note">
+      <strong>Disclaimer.</strong> FinsightAI outputs are quantitative research, not personalized
+      investment advice. Past performance does not guarantee future results. Capital markets
+      involve risk including loss of principal. Always do your own due diligence and consider
+      consulting a licensed financial advisor before making investment decisions.
+    </div>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/app.js"></script>
+<script src="assets/partials.js"></script>
+</body>
+</html>

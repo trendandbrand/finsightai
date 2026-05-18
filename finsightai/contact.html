@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact FinsightAI | Get in Touch</title>
+<meta name="description" content="Contact FinsightAI — for feedback, partnership inquiries, press requests or privacy questions. We respond within two business days.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://finsightai.online/contact.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Geist:wght@300..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="">
+
+<div id="nav-mount"></div>
+
+<section class="hero">
+  <div class="container-narrow">
+    <span class="eyebrow">Contact</span>
+    <h1 class="h-display" style="font-size:clamp(40px,6vw,64px)">
+      We&apos;d love <em>to hear</em> from you.
+    </h1>
+    <p class="lead mt-24">Feedback, partnership inquiries, press requests, privacy questions — write us.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="bento">
+      <div class="card span-7">
+        <div class="card-tag">Send a message</div>
+        <h3 class="card-title">We respond within two business days.</h3>
+        <p class="card-body mb-32">
+          Use the form to drop us a line. For privacy-related requests, mention "Privacy" in the subject.
+        </p>
+
+        <form id="contactForm" onsubmit="return submitContact(event)" style="display:grid;gap:14px">
+          <div class="field">
+            <label class="field-lbl" for="cName">Name</label>
+            <input id="cName" class="input" required>
+          </div>
+          <div class="field">
+            <label class="field-lbl" for="cEmail">Email</label>
+            <input id="cEmail" class="input" type="email" required>
+          </div>
+          <div class="field">
+            <label class="field-lbl" for="cSubject">Subject</label>
+            <input id="cSubject" class="input" required>
+          </div>
+          <div class="field">
+            <label class="field-lbl" for="cMsg">Message</label>
+            <textarea id="cMsg" class="input" style="height:140px;padding:12px 16px;font-family:var(--font-body)" required></textarea>
+          </div>
+          <button type="submit" class="go-btn" style="width:max-content">Send message →</button>
+        </form>
+        <div id="cStatus" style="margin-top:16px"></div>
+      </div>
+
+      <div class="card span-5">
+        <div class="card-tag">Or directly</div>
+        <h3 class="card-title">Reach us by email.</h3>
+        <p class="card-body" style="margin-bottom:18px">
+          For inquiries that don&apos;t fit the form, write us at:
+        </p>
+        <a class="text-mono" style="font-size:18px;color:var(--amber);font-weight:600;word-break:break-all" href="mailto:hello@finsightai.online">
+          hello@finsightai.online
+        </a>
+
+        <hr style="margin:28px 0;border:0;border-top:1px solid var(--rule)">
+
+        <div class="card-tag">FinsightAI is a product of</div>
+        <h3 class="card-title">Trend&amp;Brand</h3>
+        <p class="card-body">
+          <a href="https://trendandbrands.com" target="_blank" rel="noopener" style="color:var(--amber)">trendandbrands.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/app.js"></script>
+<script src="assets/partials.js"></script>
+<script>
+function submitContact(e) {
+  e.preventDefault();
+  const status = document.getElementById('cStatus');
+  const name    = document.getElementById('cName').value.trim();
+  const email   = document.getElementById('cEmail').value.trim();
+  const subject = document.getElementById('cSubject').value.trim();
+  const msg     = document.getElementById('cMsg').value.trim();
+  // Without a backend mail endpoint, fall back to opening the user's mail client.
+  const body = `From: ${name} <${email}>\n\n${msg}`;
+  location.href = `mailto:hello@finsightai.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  status.innerHTML = `<div class="alert">Opening your mail client. If it doesn&apos;t open, write to <strong>hello@finsightai.online</strong> directly.</div>`;
+  return false;
+}
+</script>
+</body>
+</html>

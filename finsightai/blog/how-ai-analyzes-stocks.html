@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How FinsightAI Actually Analyses a Stock — FinsightAI</title>
+<meta name="description" content="A transparent breakdown of FinsightAI's eight-module stock analysis methodology: trend, momentum, volatility, value, quality, sentiment, options, and macro." />
+<meta name="keywords" content="AI stock analysis, stock screening methodology, technical analysis AI, fundamental analysis, multi-factor model, FinsightAI methodology" />
+<link rel="canonical" href="https://finsightai.online/blog/how-ai-analyzes-stocks.html" />
+<meta property="og:title" content="How FinsightAI Actually Analyses a Stock" />
+<meta property="og:description" content="A transparent breakdown of FinsightAI's eight-module stock analysis methodology: trend, momentum, volatility, value, quality, sentiment, options, and macro." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://finsightai.online/blog/how-ai-analyzes-stocks.html" />
+<meta property="article:published_time" content="2026-05-15" />
+<meta property="article:author" content="FinsightAI Team" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How FinsightAI Actually Analyses a Stock",
+  "description": "A transparent breakdown of FinsightAI's eight-module stock analysis methodology: trend, momentum, volatility, value, quality, sentiment, options, and macro.",
+  "author": { "@type": "Organization", "name": "FinsightAI" },
+  "publisher": { "@type": "Organization", "name": "FinsightAI", "url": "https://finsightai.online" },
+  "datePublished": "2026-05-15",
+  "dateModified": "2026-05-15",
+  "mainEntityOfPage": "https://finsightai.online/blog/how-ai-analyzes-stocks.html"
+}
+</script>
+
+<link rel="stylesheet" href="../assets/style.css" />
+<script>window.SITE_ROOT = "../";</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="nav-mount"></div>
+
+<main class="container article-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span>›</span>
+    <a href="index.html">Blog</a>
+    <span>›</span>
+    <span aria-current="page">Inside the Methodology</span>
+  </nav>
+
+  <article class="article">
+    <header class="article-header">
+      <span class="kicker">Methodology</span>
+      <h1>How FinsightAI Actually Analyses a Stock</h1>
+      <p class="lead">The eight modules under the hood — trend, momentum, volatility, value, quality, sentiment, options, and macro. What each measures and why we weight them the way we do.</p>
+      <div class="article-meta">By FinsightAI Team · <time datetime="2026-05-15">15 May 2026</time> · 14 min read</div>
+    </header>
+
+    <div class="article-body">
+      <p>"AI analysis" is one of the most abused phrases in finance. Often it means a large language model was asked to summarise a press release. That's not what we do. This piece walks through the eight quantitative modules that actually produce a FinsightAI verdict, in plain English.</p>
+
+<h2>The architecture</h2>
+
+<p>Each analysis runs a stock through eight independent modules. Each module produces a score from 0 to 100, where 50 is neutral. The final composite is a weighted blend, with weights that shift slightly by asset class (a small-cap stock leans more on quality and value; a large-cap with active options leans on sentiment and options flow).</p>
+
+<h2>1 — Trend</h2>
+
+<p>Measures the structural direction of the price series. We use a blend of the 50-day and 200-day moving averages, the slope of each, and the position of price relative to both. A stock above a rising 200-day with a rising 50-day above it scores in the 70s or 80s. A stock below a falling 200-day with the 50-day cutting through scores in the teens.</p>
+
+<h2>2 — Momentum</h2>
+
+<p>Measures the rate of change, not the direction. We use a smoothed 14-period RSI, weekly return distribution, and MACD histogram dynamics. Momentum and trend disagree often — a stock can be in a long uptrend but with weakening momentum (typically a yellow flag), or be in a downtrend with stabilising momentum (sometimes the first sign of a base forming).</p>
+
+<h2>3 — Volatility</h2>
+
+<p>Measures risk character. We compute realised volatility over multiple windows (10, 30, 90 days) and compare to the stock's own history. Importantly, this module does not penalise high volatility per se — it flags <em>changes</em>. A normally-quiet utility suddenly trading with the volatility of a small-cap miner is more informative than a small-cap miner trading like itself.</p>
+
+<h2>4 — Value</h2>
+
+<p>For equities, the value module looks at P/E versus the stock's own 5-year median and versus its sector. P/B for financials. EV/EBITDA where relevant. The output is not "is this cheap in absolute terms" but "is this cheap relative to its own history and its peers." Absolute-value calls require macro context we don't pretend to have.</p>
+
+<h2>5 — Quality</h2>
+
+<p>Returns on equity, debt-to-equity, gross margin stability, and free cash flow conversion. Quality scores tend to be sticky — they don't move much month-to-month — which is part of their value. A high-quality business going through a temporary price drawdown is a very different setup from a low-quality business doing the same thing, and the model treats them differently.</p>
+
+<h2>6 — Sentiment</h2>
+
+<p>News sentiment from major financial wires, scored over rolling windows. We use a fine-tuned classifier rather than a generic LLM because finance has its own vocabulary (a "miss" is bad, a "beat" is good, "guidance" is loaded). This module is the noisiest of the eight; we down-weight it for thinly-covered stocks where news flow is sparse.</p>
+
+<h2>7 — Options</h2>
+
+<p>For stocks with liquid options chains, we read implied volatility, put-call ratios, and skew. Options traders pay for information; their positioning sometimes leads the spot market. For stocks without meaningful options (most PSX names, smaller crypto), this module is skipped and the others reweight.</p>
+
+<h2>8 — Macro</h2>
+
+<p>The wrapper. For a Pakistani bank, the relevant macro variables are the SBP policy rate, inflation, and rupee stability. For a US tech name, they're 10-year yields, the dollar index, and credit spreads. For Bitcoin, they're real yields, ETF flows, and Fed liquidity. Each asset gets a macro context score that adjusts the composite up or down.</p>
+
+<h2>Putting it together</h2>
+
+<p>The eight module scores feed into a final composite. We then map the composite to one of seven verdict bands, from "Strong Sell" to "Strong Buy," with confidence levels based on how much the modules agree. When modules disagree sharply (e.g. strong trend but weak quality and stretched valuation), the verdict comes back as "Mixed" with a flag — and that's often the most useful output of all.</p>
+
+<h2>What this is not</h2>
+
+<p>It's not a crystal ball. It's a structured way to look at a stock in ten seconds that would otherwise take a careful analyst an hour. It will be wrong sometimes — every model is. The goal isn't to be right on every call; it's to give you a consistent, transparent process so your decisions get better over time, not worse.</p>
+    </div>
+
+    <!-- Mid-article ad -->
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <aside class="article-cta">
+      <h3>Run the analyzer on a stock from this article</h3>
+      <p>Get an AI-powered breakdown of any ticker mentioned above — trend, momentum, valuation, and a clear verdict in under 10 seconds.</p>
+      <a href="../analyzer.html" class="btn-primary">Open Analyzer →</a>
+    </aside>
+
+    <footer class="article-footer">
+      <p class="disclaimer-inline"><strong>Disclaimer:</strong> This article is educational commentary, not investment advice. FinsightAI is not a licensed financial advisor. See our <a href="../disclaimer.html">full disclaimer</a>.</p>
+    </footer>
+  </article>
+
+  <section class="related-articles">
+    <h2>More from the Blog</h2>
+    <div class="blog-grid">
+      <article class="blog-card">
+      <span class="blog-tag">Pakistan</span>
+      <h3><a href="psx-investing-guide.html">PSX Investing Guide</a></h3>
+      <p>Opening a CDC account, understanding the KSE-100, and the quirks that make Pakistani equities different from anywhere else....</p>
+    </article>
+<article class="blog-card">
+      <span class="blog-tag">Crypto</span>
+      <h3><a href="bitcoin-analysis-2026.html">Bitcoin 2026 Framework</a></h3>
+      <p>Separating signal from noise. On-chain metrics, halving cycles, ETF flows, and what the data actually tells us — without the laser eyes....</p>
+    </article>
+<article class="blog-card">
+      <span class="blog-tag">Education</span>
+      <h3><a href="technical-analysis-basics.html">TA Without Mysticism</a></h3>
+      <p>Moving averages, RSI, MACD — explained as the simple statistics they actually are. No candlestick astrology. No "Fibonacci magic." Just math...</p>
+    </article>
+    </div>
+  </section>
+</main>
+
+<div id="footer-mount"></div>
+<script src="../assets/partials.js"></script>
+</body>
+</html>

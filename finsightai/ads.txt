@@ -1,0 +1,8 @@
+# FinsightAI — ads.txt
+# https://finsightai.online/ads.txt
+#
+# REQUIRED FOR ADSENSE.
+# Replace pub-XXXXXXXXXXXXXXXX with your actual Google AdSense publisher ID
+# (find it in your AdSense dashboard → Sites → ads.txt setup).
+#
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

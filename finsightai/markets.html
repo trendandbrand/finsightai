@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Markets — PSX, NYSE, NASDAQ, LSE, Tadawul Stocks | FinsightAI</title>
+<meta name="description" content="Browse 1,000+ stocks across six global markets — Pakistan (PSX/KSE-100), United States (NYSE/NASDAQ), United Kingdom (LSE/FTSE), Saudi Arabia (Tadawul), Canada (TSX) and Crypto. Click any asset for instant AI analysis.">
+<meta name="keywords" content="global stock markets, PSX stocks list, KSE-100 stocks, US stocks list, NYSE stocks, NASDAQ stocks, FTSE 100, LSE stocks, Tadawul stocks, Saudi Aramco, TSX stocks, Canadian stocks, crypto list, Bitcoin, Ethereum">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://finsightai.online/markets.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Geist:wght@300..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body data-page="markets">
+
+<div id="nav-mount"></div>
+
+<section class="hero" style="padding:48px 0">
+  <div class="container">
+    <span class="eyebrow">Global markets</span>
+    <h1 class="h-display" style="font-size:clamp(40px,6vw,72px)">
+      Every asset. <em>One screen.</em>
+    </h1>
+    <p class="lead mt-12" style="max-width:64ch">
+      1,000+ stocks, indices and cryptocurrencies across six markets. Click any ticker to load its dedicated analysis page.
+    </p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div id="marketBlocks"></div>
+  </div>
+</section>
+
+<div class="container"><div class="ad-slot responsive">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>try{(adsbygoogle = window.adsbygoogle || []).push({});}catch(e){}</script>
+</div></div>
+
+<section>
+  <div class="container-prose prose">
+    <span class="eyebrow">About these markets</span>
+    <h2>The exchanges FinsightAI covers.</h2>
+    <h3 id="pakistan">Pakistan Stock Exchange (PSX)</h3>
+    <p>
+      The Pakistan Stock Exchange is Pakistan&apos;s primary equities market, formed in
+      2016 from the merger of the Karachi, Lahore and Islamabad exchanges. Its flagship
+      KSE-100 index tracks the largest companies by free-float market capitalization
+      across all sectors of the Pakistani economy. FinsightAI tracks 42 of the most
+      actively traded PSX names including OGDC, HBL, LUCK, ENGRO and MCB.
+    </p>
+    <h3 id="usa">United States — NYSE &amp; NASDAQ</h3>
+    <p>
+      The New York Stock Exchange and NASDAQ together host the world&apos;s largest companies
+      by market capitalization. FinsightAI covers the mega-cap leaders — Apple, Microsoft,
+      Nvidia, Alphabet, Amazon, Meta, Tesla — along with key financials, healthcare and energy names.
+    </p>
+    <h3 id="uk">United Kingdom — London Stock Exchange (LSE)</h3>
+    <p>
+      The LSE is one of the oldest stock exchanges in the world. Its FTSE 100 index
+      tracks the largest UK-listed companies. FinsightAI&apos;s LSE coverage includes
+      Shell, AstraZeneca, HSBC, Unilever, BP and other FTSE 100 constituents.
+    </p>
+    <h3 id="canada">Canada — Toronto Stock Exchange (TSX)</h3>
+    <p>
+      The TSX is Canada&apos;s primary equities market, heavily weighted toward financials,
+      energy and materials. Our TSX coverage includes RBC, TD Bank, Shopify, Enbridge and other large-cap leaders.
+    </p>
+    <h3 id="saudi">Saudi Arabia — Tadawul</h3>
+    <p>
+      Tadawul is the Saudi Stock Exchange and the largest stock exchange in the Middle East.
+      Saudi Aramco — listed in late 2019 — is by far the largest constituent. FinsightAI
+      tracks Aramco along with Al Rajhi Bank, SABIC, STC and other major Tadawul names.
+    </p>
+    <h3>Cryptocurrency</h3>
+    <p>
+      Our crypto coverage focuses on the most liquid digital assets — Bitcoin (BTC),
+      Ethereum (ETH), Solana (SOL), Binance Coin (BNB), Ripple (XRP) and other top-twenty coins.
+      <a href="crypto.html">View the full crypto hub →</a>
+    </p>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/app.js"></script>
+<script src="assets/partials.js"></script>
+<script>
+function symToSlug(sym, market) {
+  const s = sym.toLowerCase().replace(/[.^]/g,'-').replace(/-+/g,'-').replace(/-usd$/,'');
+  return market === 'Crypto' ? `crypto-coins/${s}.html` : `stocks/${s}.html`;
+}
+function buildMarketBlocks() {
+  const mount = document.getElementById('marketBlocks');
+  const FLAGS = {Pakistan:'🇵🇰', USA:'🇺🇸', UK:'🇬🇧', Canada:'🇨🇦', Saudi:'🇸🇦', Crypto:'₿'};
+  const FULLNAMES = {
+    Pakistan: 'Pakistan Stock Exchange (PSX)',
+    USA: 'United States — NYSE &amp; NASDAQ',
+    UK: 'United Kingdom — London Stock Exchange (LSE)',
+    Canada: 'Canada — Toronto Stock Exchange (TSX)',
+    Saudi: 'Saudi Arabia — Tadawul',
+    Crypto: 'Cryptocurrency'
+  };
+  mount.innerHTML = Object.entries(ASSETS).map(([market, list]) => `
+    <div id="${market.toLowerCase()}" style="margin-bottom:48px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <span style="font-size:32px">${FLAGS[market]||''}</span>
+        <h2 style="margin:0">${FULLNAMES[market] || market}</h2>
+      </div>
+      <table class="asset-table">
+        <thead>
+          <tr><th style="width:120px">Ticker</th><th>Company</th><th style="width:140px;text-align:right">Action</th></tr>
+        </thead>
+        <tbody>
+          ${list.map(([sym, name]) => `
+            <tr onclick="location.href='${symToSlug(sym, market)}'">
+              <td class="sym">${sym}</td>
+              <td>${name}</td>
+              <td style="text-align:right"><a class="analyze-link" href="${symToSlug(sym, market)}">Analyze →</a></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `).join('');
+}
+document.addEventListener('DOMContentLoaded', buildMarketBlocks);
+</script>
+</body>
+</html>
